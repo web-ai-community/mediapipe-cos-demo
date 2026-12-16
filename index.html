@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: 2026 Thomas Steiner
+  SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MediaPipe × Cross-Origin Storage</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        max-width: 44rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      img {
+        max-width: 12rem;
+        border-radius: 0.5rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.25rem 0.5rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 20%, transparent);
+        vertical-align: top;
+      }
+      code,
+      pre {
+        font-size: 0.85em;
+      }
+      .hit {
+        color: light-dark(#0a7a2f, #5fd38a);
+        font-weight: 600;
+      }
+      .miss {
+        color: light-dark(#a15c00, #f0b45a);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>MediaPipe × Cross-Origin Storage</h1>
+    <p>
+      Classifies one image with the MediaPipe Image Classifier, loading the Wasm
+      binary and the model with
+      <code>crossOriginStorage: '*'</code>. On a second visit, both should come
+      from Cross-Origin Storage, with no network request.
+    </p>
+    <p>
+      The same app runs on a second origin. Click <b>Reload</b> once (other
+      sites can read the files only after a user interaction on the page that
+      stored them), then open the
+      <a
+        id="mirror"
+        href="https://web-ai-community.github.io/mediapipe-cos-demo/"
+        >mirror</a
+      >.
+    </p>
+    <img
+      id="image"
+      src="https://storage.googleapis.com/mediapipe-assets/burger.jpg"
+      crossorigin="anonymous"
+      alt="A burger"
+    />
+    <table>
+      <tbody id="status"></tbody>
+    </table>
+    <p><button id="reload" type="button">Reload</button></p>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
